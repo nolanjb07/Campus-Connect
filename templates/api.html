@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - CampusConnect</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Student Dashboard</h1>
+    </header>
+    <main>
+        <p>Welcome back! Here's the Weather:</p>
+        
+        <!-- Weather Information to be displaed on the site -->
+        <section class="weather-section">
+            <h2>Current Weather in Adrian</h2>
+            {% if weather.temperature is not none %}
+                <div class="weather-info">
+                    <p><strong>Temperature:</strong> {{ weather.temperature }}°C</p>
+                    <p><strong>Condition:</strong> {{ weather.condition }}</p>
+                </div>
+            {% else %}
+                <p class="error">Weather data unavailable</p>
+            {% endif %}
+        </section>
+        
+        <ul>
+            <li>More features coming soon...</li>
+            <li><a href="/events">View Events</a></li>
+        </ul>
+    </main>
+</body>
+</html>
